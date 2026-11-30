@@ -1,0 +1,40 @@
+## (1) 기존 지형(v1) 학습 모델: 알고리즘 비교
+- v1: DQN 실패 0/20 완주율 100.0%, DDQN 실패 0/20 완주율 100.0%, D3QN 실패 0/20 완주율 100.0%
+- v2: DQN 실패 2/20 완주율 90.3%, DDQN 실패 2/20 완주율 89.8%, D3QN 실패 0/20 완주율 97.8% | Kruskal-Wallis p=0.299
+    DQN vs DDQN: 실패 모델 2/20 vs 2/20 Fisher p=1, 완주율 Mann-Whitney p=0.557
+    DQN vs D3QN: 실패 모델 2/20 vs 0/20 Fisher p=0.487, 완주율 Mann-Whitney p=0.361
+    DDQN vs D3QN: 실패 모델 2/20 vs 0/20 Fisher p=0.487, 완주율 Mann-Whitney p=0.121
+- random: DQN 실패 0/20 완주율 95.2%, DDQN 실패 0/20 완주율 93.7%, D3QN 실패 0/20 완주율 95.3% | Kruskal-Wallis p=0.0338
+- steep: DQN 실패 0/20 완주율 78.0%, DDQN 실패 0/20 완주율 73.0%, D3QN 실패 0/20 완주율 80.2% | Kruskal-Wallis p=0.0407
+
+## (2) 지형 무작위화 효과 (같은 알고리즘·학습 seed 짝 비교, random − v1)
+- v1 DQN (n=10): 완주율 100.0% → 70.0% (Wilcoxon p=0.25), 보상 차이 -41.4 (p=0.0371), 실패 모델 0 → 3
+- v1 DDQN (n=10): 완주율 100.0% → 76.0% (Wilcoxon p=0.125), 보상 차이 -38.3 (p=0.00977), 실패 모델 0 → 2
+- v1 D3QN (n=10): 완주율 100.0% → 73.0% (Wilcoxon p=0.25), 보상 차이 -37.9 (p=0.0371), 실패 모델 0 → 3
+- v2 DQN (n=10): 완주율 82.0% → 80.0% (Wilcoxon p=1), 보상 차이 +3.2 (p=0.557), 실패 모델 2 → 2
+- v2 DDQN (n=10): 완주율 99.3% → 100.0% (Wilcoxon p=0.5), 보상 차이 +4.8 (p=0.275), 실패 모델 0 → 0
+- v2 D3QN (n=10): 완주율 95.7% → 98.7% (Wilcoxon p=0.75), 보상 차이 +7.7 (p=0.432), 실패 모델 0 → 0
+- random DQN (n=10): 완주율 94.3% → 89.7% (Wilcoxon p=0.906), 보상 차이 -0.8 (p=0.492), 실패 모델 0 → 1
+- random DDQN (n=10): 완주율 93.3% → 94.3% (Wilcoxon p=0.383), 보상 차이 +7.0 (p=0.084), 실패 모델 0 → 0
+- random D3QN (n=10): 완주율 94.7% → 95.3% (Wilcoxon p=0.797), 보상 차이 +5.2 (p=0.16), 실패 모델 0 → 0
+- steep DQN (n=10): 완주율 73.0% → 75.0% (Wilcoxon p=0.713), 보상 차이 +3.7 (p=0.625), 실패 모델 0 → 1
+- steep DDQN (n=10): 완주율 72.0% → 71.5% (Wilcoxon p=0.674), 보상 차이 -0.3 (p=1), 실패 모델 0 → 0
+- steep D3QN (n=10): 완주율 79.5% → 73.5% (Wilcoxon p=0.219), 보상 차이 -6.4 (p=0.275), 실패 모델 0 → 0
+
+## (3) 기준선과 1~3차 모델 (완주율)
+suite                           v1    v2 random steep
+regime    variant                                    
+baseline  Always_straight       0%    0%     0%    0%
+          Random_policy         0%    0%     0%    0%
+hist_exp1 DQN (both)          100%  100%    90%   65%
+          Q-network           100%  100%    93%   60%
+          Replay only           0%    0%    20%    5%
+          Target only           0%    0%    20%    5%
+hist_exp2 DQN (both)          100%   30%    93%   70%
+          Q-network           100%  100%   100%   75%
+          Replay only         100%   40%    57%   55%
+          Target only           0%    0%    10%    0%
+hist_exp3 Double_DQN          100%  100%    97%   70%
+          Dueling_DQN         100%  100%    93%   75%
+          Dueling_Double_DQN  100%  100%   100%   85%
+          PER_DQN             100%  100%    93%   80%

@@ -1,0 +1,15 @@
+{
+ "variant": "DQN",
+ "seed": 15,
+ "best_val_return": 142.90476460251375,
+ "time_sec": 356.33459207099986,
+ "total_steps": 50000,
+ "gradient_updates": 49809,
+ "checkpoint": "DQN_seed15.pt",
+ "last100_return_mean": 135.13130232261474,
+ "last100_return_std": 4.908280024781933,
+ "completed_episodes": 282,
+ "last100_count": 100,
+ "parameters": 1443,
+ "train_terrain": "v1"
+}

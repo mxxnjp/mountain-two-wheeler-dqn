@@ -1,0 +1,52 @@
+[baseline] Always_straight      seed=0   완주율 v1=0% v2=0% random=0% steep=0%
+[v1] DQN                  seed=0   완주율 v1=100% v2=0% random=93% steep=65%
+[v1] DQN                  seed=10  완주율 v1=100% v2=100% random=97% steep=80%
+[v1] DQN                  seed=12  완주율 v1=100% v2=100% random=93% steep=80%
+[v1] DQN                  seed=14  완주율 v1=100% v2=87% random=93% steep=85%
+[v1] DQN                  seed=16  완주율 v1=100% v2=100% random=97% steep=80%
+[v1] DQN                  seed=18  완주율 v1=100% v2=100% random=97% steep=90%
+[v1] DQN                  seed=2   완주율 v1=100% v2=100% random=97% steep=70%
+[v1] DQN                  seed=4   완주율 v1=100% v2=23% random=93% steep=70%
+[v1] DQN                  seed=6   완주율 v1=100% v2=100% random=93% steep=80%
+[v1] DQN                  seed=8   완주율 v1=100% v2=100% random=93% steep=75%
+[v1] Double_DQN           seed=0   완주율 v1=100% v2=100% random=93% steep=75%
+[v1] Double_DQN           seed=10  완주율 v1=100% v2=100% random=93% steep=80%
+[v1] Double_DQN           seed=12  완주율 v1=100% v2=70% random=93% steep=70%
+[v1] Double_DQN           seed=14  완주율 v1=100% v2=100% random=97% steep=90%
+[v1] Double_DQN           seed=16  완주율 v1=100% v2=100% random=93% steep=70%
+[v1] Double_DQN           seed=18  완주율 v1=100% v2=97% random=93% steep=70%
+[v1] Double_DQN           seed=2   완주율 v1=100% v2=100% random=93% steep=70%
+[v1] Double_DQN           seed=4   완주율 v1=100% v2=100% random=90% steep=55%
+[v1] Double_DQN           seed=6   완주율 v1=100% v2=100% random=97% steep=85%
+[v1] Double_DQN           seed=8   완주율 v1=100% v2=100% random=93% steep=60%
+[v1] Dueling_Double_DQN   seed=0   완주율 v1=100% v2=100% random=93% steep=80%
+[v1] Dueling_Double_DQN   seed=10  완주율 v1=100% v2=100% random=97% steep=90%
+[v1] Dueling_Double_DQN   seed=12  완주율 v1=100% v2=100% random=93% steep=65%
+[v1] Dueling_Double_DQN   seed=14  완주율 v1=100% v2=100% random=97% steep=70%
+[v1] Dueling_Double_DQN   seed=16  완주율 v1=100% v2=100% random=93% steep=80%
+[v1] Dueling_Double_DQN   seed=18  완주율 v1=100% v2=100% random=93% steep=80%
+[v1] Dueling_Double_DQN   seed=2   완주율 v1=100% v2=60% random=93% steep=65%
+[v1] Dueling_Double_DQN   seed=4   완주율 v1=100% v2=100% random=97% steep=85%
+[v1] Dueling_Double_DQN   seed=6   완주율 v1=100% v2=100% random=97% steep=80%
+[v1] Dueling_Double_DQN   seed=8   완주율 v1=100% v2=100% random=93% steep=75%
+[random] DQN                  seed=0   완주율 v1=0% v2=100% random=90% steep=55%
+[random] DQN                  seed=2   완주율 v1=100% v2=100% random=97% steep=85%
+[random] DQN                  seed=4   완주율 v1=100% v2=100% random=100% steep=90%
+[random] DQN                  seed=6   완주율 v1=0% v2=0% random=40% steep=35%
+[random] DQN                  seed=8   완주율 v1=100% v2=100% random=97% steep=80%
+[random] Double_DQN           seed=0   완주율 v1=100% v2=100% random=93% steep=60%
+[random] Double_DQN           seed=2   완주율 v1=100% v2=100% random=100% steep=80%
+[random] Double_DQN           seed=4   완주율 v1=67% v2=100% random=90% steep=70%
+[random] Double_DQN           seed=6   완주율 v1=93% v2=100% random=93% steep=70%
+[random] Double_DQN           seed=8   완주율 v1=100% v2=100% random=97% steep=85%
+[random] Dueling_Double_DQN   seed=0   완주율 v1=100% v2=100% random=93% steep=70%
+[random] Dueling_Double_DQN   seed=2   완주율 v1=100% v2=100% random=97% steep=90%
+[random] Dueling_Double_DQN   seed=4   완주율 v1=100% v2=100% random=100% steep=85%
+[random] Dueling_Double_DQN   seed=6   완주율 v1=0% v2=100% random=90% steep=60%
+[random] Dueling_Double_DQN   seed=8   완주율 v1=100% v2=100% random=97% steep=70%
+[hist_exp1] DQN (both)           seed=0   완주율 v1=100% v2=100% random=90% steep=65%
+[hist_exp1] Replay only          seed=0   완주율 v1=0% v2=0% random=20% steep=5%
+[hist_exp2] DQN (both)           seed=0   완주율 v1=100% v2=30% random=93% steep=70%
+[hist_exp2] Replay only          seed=0   완주율 v1=100% v2=40% random=57% steep=55%
+[hist_exp3] Double_DQN           seed=0   완주율 v1=100% v2=100% random=97% steep=70%
+[hist_exp3] Dueling_Double_DQN   seed=0   완주율 v1=100% v2=100% random=100% steep=85%

@@ -1,0 +1,15 @@
+{
+ "variant": "Dueling_Double_DQN",
+ "seed": 11,
+ "best_val_return": 141.55993542584062,
+ "time_sec": 418.96641868999995,
+ "total_steps": 50000,
+ "gradient_updates": 49809,
+ "checkpoint": "Dueling_Double_DQN_seed11.pt",
+ "last100_return_mean": 131.564057196032,
+ "last100_return_std": 13.464353721597938,
+ "completed_episodes": 283,
+ "last100_count": 100,
+ "parameters": 1476,
+ "train_terrain": "v1"
+}

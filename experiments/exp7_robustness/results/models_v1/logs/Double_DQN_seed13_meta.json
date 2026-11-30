@@ -1,0 +1,15 @@
+{
+ "variant": "Double_DQN",
+ "seed": 13,
+ "best_val_return": 140.54735686440634,
+ "time_sec": 368.43805479300045,
+ "total_steps": 50000,
+ "gradient_updates": 49809,
+ "checkpoint": "Double_DQN_seed13.pt",
+ "last100_return_mean": 126.83671738805624,
+ "last100_return_std": 6.109513049339841,
+ "completed_episodes": 284,
+ "last100_count": 100,
+ "parameters": 1443,
+ "train_terrain": "v1"
+}
