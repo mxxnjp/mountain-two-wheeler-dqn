@@ -195,7 +195,7 @@ Q-네트워크 & MLP 32--32, ReLU \\
 \label{fig:flow}
 \end{figure}
 4차에서는 3차의 두 가지 약점을 보완하였다. 변형마다 학습 스텝 수가 달랐고(39k--45k), seed가 하나뿐이었다.
-5차의 새 지형(모형2, v2)은 높이 범위와 최대 경사가 기존 지형(v1)과 같고, 언덕의 위치·간격과 노면 패턴만 다르다(그림~\ref{fig:terrain}).
+5차의 새 지형(모형2, v2)은 높이 범위와 최대 경사가 기존 지형(v1)과 같고, 언덕의 위치·간격과 노면 패턴만 다르다(그림~\ref{fig:terrainex}).
 5차에서는 모델마다 테스트 seed 30개를 사용하였다. 같은 노트북에서 v1도 다시 평가해 4차 결과가 그대로 재현되는지 확인하였다(최대 차이 $3\times10^{-14}$).
 
 7차에서는 두 가지를 확인하였다. 첫째, seed를 늘려도 5차의 결론이 유지되는가. 둘째, 학습 지형을 다양화하면 첫 급경사 실패가 줄어드는가.
@@ -248,13 +248,6 @@ v1과 v2는 무작위 지형 분포 안에 들어 있다. 그래서 무작위화
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\linewidth]{exp5_terrain_profiles.png}
-\caption{기존 지형(v1)과 새 지형(v2)의 높이·경사 프로파일.}
-\label{fig:terrain}
-\end{figure}
 
 \section{결과}
 \subsection{1차: 원본 환경}
@@ -357,12 +350,12 @@ D3QN & $138.0\pm6.5$ & \textbf{4.1} & 2.7\% & $123.6\pm14.1$ & 240 \\
 \end{tabular}
 \end{table*}
 
-\begin{figure*}[!t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.85\linewidth]{exp4_learning_curves.png}
+\includegraphics[width=\linewidth]{exp4_learning_curves.png}
 \caption{4차 학습 곡선 (5 seed 평균, 음영: 표준편차).}
 \label{fig:curves}
-\end{figure*}
+\end{figure}
 
 \subsection{5차: 미학습 지형 일반화}
 4차에서 150회의 테스트 주행이 모두 완주하였다. 모든 모델이 만점에 가까우면 알고리즘 차이가 있어도 드러나지 않는다.
@@ -402,7 +395,7 @@ D3QN & $138.2\pm6.4$ & $126.7\pm27.9$ & 92.0\% & 8.0\% & 1/5 (seed 2) \\
 단계마다 완주 기준과 보상 척도가 달라 ``처음보다 얼마나 나아졌는가''를 직접 비교할 수 없었다. 특히 1차의 완주는 200스텝 생존만 뜻했다.
 모든 단계의 결과를 같은 기준(200스텝 + 6\,m 전진)으로 다시 계산해, 어떤 변경이 실제로 가장 큰 개선을 만들었는지 확인하였다.
 
-표~\ref{tab:exp7}과 그림~\ref{fig:common}, \ref{fig:scatter}는 모든 실험을 같은 완주 기준으로 다시 계산한 결과이다.
+표~\ref{tab:exp7}은 단계별 대표 모델을 같은 완주 기준으로 다시 계산한 결과이다.
 
 \begin{table*}[!t]
 \centering
@@ -420,20 +413,6 @@ D3QN & $138.2\pm6.4$ & $126.7\pm27.9$ & 92.0\% & 8.0\% & 1/5 (seed 2) \\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\linewidth]{exp6_common_metrics.png}
-\caption{모든 실험·모델의 공통 지표.}
-\label{fig:common}
-\end{figure*}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\linewidth]{exp6_distance_vs_lane.png}
-\caption{테스트 주행별 전진 거리와 평균 차선 이탈.}
-\label{fig:scatter}
-\end{figure}
 
 \subsection{7차: seed 확장, 지형 무작위화, 기준 정책}
 5차의 결론(Double DQN만 실패 모델 0/5)은 모델 5개에 기대고 있었고, Fisher 검정으로도 유의하지 않았다($p\approx0.44$).
@@ -508,7 +487,7 @@ v1과 v2의 첫 언덕 최대 경사는 0.40으로 경계 바로 위에 있다.
 마지막으로 학습하지 않은 기준 정책과 1--3차 모델을 같은 테스트 묶음에서 평가하였다. 표~\ref{tab:exp8c}에서 항상 직진과 무작위 행동은 모든 묶음에서 완주율 0\%였다.
 1차의 Target only와 Replay only도 v1에서 0\%였다. 원래 기준으로 ``완주 100\%''였던 두 모델이 실제로는 기준 정책과 다르지 않았다.
 seed 하나로 학습한 1--3차 모델은 v2에서 결과가 크게 갈렸다. 2차 대표 모델 DQN은 30\%였지만, 같은 2차의 Q-network는 100\%였다.
-steep 지형에서 학습 모델의 완주율은 대부분 55--95\%였고 묶음 평균은 71--80\%였다(그림~\ref{fig:exp8suite}, \ref{fig:exp8model}).
+steep 지형에서 학습 모델의 완주율은 대부분 55--95\%였고 묶음 평균은 71--80\%였다(그림~\ref{fig:exp8model}).
 
 \begin{table}[!t]
 \centering
@@ -529,19 +508,12 @@ steep 지형에서 학습 모델의 완주율은 대부분 55--95\%였고 묶음
 \end{tabular}
 \end{table}
 
-\begin{figure*}[!t]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.9\linewidth]{exp7_completion_by_suite.png}
-\caption{7차: 학습 방식·알고리즘별 테스트 묶음 완주율 (막대: 모델 평균, 오차막대: 모델 간 95\% bootstrap 신뢰구간).}
-\label{fig:exp8suite}
-\end{figure*}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.85\linewidth]{exp7_per_model.png}
+\includegraphics[width=\linewidth]{exp7_per_model.png}
 \caption{7차: 모델별 완주율 (v2, steep). 원: v1 학습, 삼각형: 무작위화 학습, 점선: 실패 기준 50\%.}
 \label{fig:exp8model}
-\end{figure*}
+\end{figure}
 
 \section{논의}
 \subsection{보상 설계가 가장 큰 개선이었다}
@@ -597,7 +569,7 @@ v1만으로 학습한 모델은 같은 언덕을 매 에피소드 경험했기 �
 더 먼 전방의 경사를 관측에 추가하는 것도 검토할 만하다.
 
 \subsection{요인 간 상호작용}
-결과를 종합하면, 보상·알고리즘·학습 지형·seed는 각각 따로 작용하지 않고 서로의 효과를 바꾸었다. 표~\ref{tab:inter}에 근거와 함께 정리하였다.
+결과를 종합하면, 보상·알고리즘·학습 지형·seed는 각각 따로 작용하지 않고 서로의 효과를 바꾸었다.
 
 첫째, 보상과 지형이 서로 영향을 주었다. 첫 급경사는 1차부터 있었지만, 보상에 따라 보이기도 하고 숨기도 했다.
 원본 보상에서는 언덕 앞에서 멈춰도 벌점이 없었다. 그래서 1차 Target only와 Replay only는 주행 20회 중 13회를 첫 급경사에서 멈추고도 보상 185 이상과 완주 100\%를 받았다(표~\ref{tab:exp1}).
@@ -616,22 +588,6 @@ v1에서는 4차($p=0.52$)와 7차(60개 모델 모두 100\%) 모두 차이가 �
 7차 v2에서 v1 학습 모델 60개 중 53개는 완주율 97\% 이상이었고, 나머지 7개만 0--87\%였다(그림~\ref{fig:exp8model}).
 이런 분포에서는 평균과 표준편차가 실패 모델 몇 개에 크게 흔들린다. 5차의 표준편차(DQN v2 보상 $\pm67$)가 큰 이유도 이것이다.
 그래서 이 과제에서는 평균보다 ``실패 모델 수''가 적절한 지표이며, 그 대신 충분한 모델 수가 필요하다(그림~\ref{fig:power}).
-
-\begin{table*}[!t]
-\centering
-\caption{요인 간 상호작용과 근거}
-\label{tab:inter}
-\begin{tabular}{@{}lp{6.6cm}p{6.0cm}@{}}
-\toprule
-상호작용 & 근거 & 의미 \\
-\midrule
-보상 $\times$ 지형 & 원본 보상에서 20회 중 13회 첫 급경사 정지에도 보상 185 이상, 완주 100\% (1차). 전진 보상 후 같은 언덕에서 실패 66회 (5차) & 보상이 환경의 어려운 지점을 숨기거나 드러낸다 \\
-알고리즘 $\times$ 난이도 & v1: 차이 없음 (4차 $p=0.52$, 7차 전원 100\%). 무작위·steep: $p=0.034$, $0.041$ & 알고리즘 순위는 평가 난이도에 따라 달라진다 \\
-학습 지형 $\times$ 경사 & 경사 0.40에서 v1 학습 0\% vs 무작위화 27\% 실패. 학습 분포 중 이만큼 가파른 언덕 13\% & 무작위화는 넓이를 늘리고 어려운 사례 비중을 줄인다 \\
-seed $\times$ 드문 실패 & 실패가 소수 모델에 집중. 모델 20개의 검정력 4\%, 80개 83\% & 평균 대신 실패 모델 수를 보고, 모델 수를 미리 정해야 한다 \\
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \section{한계와 향후 과제}
 \begin{itemize}
@@ -676,7 +632,7 @@ seed 5개에서 보인 Double DQN의 강건성 우위는 재현되지 않았다.
 \centering
 \caption{저장소의 실험 폴더}
 \label{tab:repo}
-\begin{tabular}{@{}lp{5.4cm}@{}}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lp{5.4cm}@{}}
 \toprule
 폴더 & 내용 \\
 \midrule
@@ -688,7 +644,7 @@ seed 5개에서 보인 Double DQN의 강건성 우위는 재현되지 않았다.
 \texttt{exp6\_overall\_comparison} & 6차: 공통 지표 재계산 스크립트와 그림 \\
 \texttt{exp7\_robustness} & 7차: 모델 90개, 평가 결과, 통계 보고서, 첫 언덕 분석 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 결과를 재현하려면 노트북을 Google Colab의 CPU 환경에서 위에서부터 차례로 실행하면 된다.
@@ -697,7 +653,6 @@ seed 5개에서 보인 Double DQN의 강건성 우위는 재현되지 않았다.
 수업에서 제공한 시뮬레이터 원본(\texttt{simlab})은 수업 자료이므로 저장소에 포함하지 않았다. 노트북을 실행하려면 이 파일을 Colab에 따로 올려야 한다.
 재학습 없이 결과만 확인하려면 각 폴더의 \texttt{results/}에 있는 CSV와 그림을 보면 된다.
 
-\clearpage
 \raggedbottom  % 마지막 쪽: 참고문헌과 저자 소개를 위에서부터 붙여 배치
 \bibliographystyle{IEEEtran}
 \bibliography{references}
